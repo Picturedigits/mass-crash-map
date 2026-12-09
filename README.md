@@ -8,8 +8,8 @@ Interactive map of crashes involving vulnerable roadway users (pedestrians, cycl
 
 ## Credits
 - Map design by [Jack Dougherty](https://jackdougherty.org) and [Ilya Ilyankou](https://ilyankou.com) at [Picturedigits Ltd](https://www.picturedigits.com) in collaboration with [BCU Labs](https://labs.bostoncyclistsunion.org) of the [Boston Cyclists Union](https://bostoncyclistsunion.org)
-- Boston core (MassDOT + Boston Vision Zero + Cambridge & Somerville Police) data cleaning and merging, plus additional data visualizations, by [Boston University Spark!](https://www.bu.edu/spark/) Fall 2026 team: Justin Lim, Sophie Shan, Jihyeon Yun, John Bestavros, Ethan Broick, Ting-Hung (Jimmy) Lee, Trent Rice. See their original work in this [BU Spark! BCU Biking repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data` folder of this repo.
-- MassDOT data cleaning and merging by [Boston University Spark!](https://www.bu.edu/spark/) Spring 2026 team: Abby Gualda, Alan Shao, Ethan Freshman, Konstantinos Ilias, Michelle Voong, Nicole Liu, Suhani Kapoor, and Thomas Shin. See their original work in this [BU Spark! BCU Biking repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data` folder of this repo.
+- Boston core (MassDOT + Boston Vision Zero + Cambridge & Somerville Police) data cleaning and merging, plus additional data visualizations, by [Boston University Spark!](https://www.bu.edu/spark/) Fall 2026 team: Justin Lim, Sophie Shan, Jihyeon Yun, John Bestavros, Ethan Borick, Ting-Hung (Jimmy) Lee, Trent Rice. Their original work appears in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data` folder of this repo.
+- MassDOT data cleaning and merging by [Boston University Spark!](https://www.bu.edu/spark/) Spring 2026 team: Abby Gualda, Alan Shao, Ethan Freshman, Konstantinos Ilias, Michelle Voong, Nicole Liu, Suhani Kapoor, and Thomas Shin. See their original work in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data` folder of this repo.
 
 ## Map
 - Zooming in automatically shifts display from broad heatmap clusters to street-level symbol points
@@ -26,7 +26,7 @@ Interactive map of crashes involving vulnerable roadway users (pedestrians, cycl
 ## Data
 We downloaded, cleaned, and merged data from public sources to make it easier to visualize crash patterns involving vulnerable users, specifically pedestrians, cyclists, and micromobility users.
 
-**Crash data last updated on 3 November 2026** from sources below, and will be updated monthly.
+**Crash data last updated on 1 December 2026** from sources below, and will be updated monthly.
 <!-- TODO update line above, index (line 40), AND start/end dates in script.js (around line 78) -->
 
 **Caution:** Crash reports may appear several weeks (or months) after the actual incident due to time required for police or EMS to complete them (especially for crashes that require police to receive toxicology reports), and lag time for municipal or state authorities to upload these reports into public datasets.

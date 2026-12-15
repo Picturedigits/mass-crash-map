@@ -1,0 +1,41 @@
+district,city,area_km2,MassDOT,Local sources,total,local_share,per_km2
+Dorchester,Boston,16.2,7048,2287,9335,24.5,575.5
+Roxbury,Boston,7.4,1933,2027,3960,51.2,534.0
+Somerville,Somerville,10.9,3459,151,3610,4.2,330.1
+Mattapan,Boston,9.2,2215,1298,3513,36.9,381.9
+Downtown,Boston,2.0,2360,781,3141,24.9,1594.1
+East Boston,Boston,12.2,2127,651,2778,23.4,227.9
+Jamaica Plain,Boston,10.2,1671,693,2364,29.3,232.0
+South Boston,Boston,5.8,1531,628,2159,29.1,370.5
+Allston,Boston,4.0,1421,461,1882,24.5,465.7
+Brighton,Boston,7.4,1268,451,1719,26.2,230.8
+Fenway,Boston,2.3,1121,349,1470,23.7,647.9
+Charlestown,Boston,3.5,1033,415,1448,28.7,410.6
+South End,Boston,1.9,906,472,1378,34.3,722.1
+Hyde Park,Boston,11.8,775,578,1353,42.7,114.2
+North Cambridge,Cambridge,2.3,1120,198,1318,15.0,576.1
+West Cambridge,Cambridge,3.2,1132,161,1293,12.5,405.8
+Back Bay,Boston,1.6,860,400,1260,31.7,779.7
+Roslindale,Boston,6.5,585,579,1164,49.7,179.1
+East Cambridge,Cambridge,1.8,922,185,1107,16.7,601.9
+Mid-Cambridge,Cambridge,1.2,858,189,1047,18.1,868.2
+West Roxbury,Boston,14.2,708,293,1001,29.3,70.3
+Cambridgeport,Cambridge,1.5,796,158,954,16.6,649.5
+Riverside,Cambridge,0.9,766,130,896,14.5,1007.2
+The Port,Cambridge,0.8,690,200,890,22.5,1147.8
+South Boston Waterfront,Boston,2.5,500,236,736,32.1,292.5
+Neighborhood Nine,Cambridge,1.7,607,111,718,15.5,435.0
+Wellington-Harrington,Cambridge,0.6,541,149,690,21.6,1123.6
+Area 2/MIT,Cambridge,1.6,506,68,574,11.8,348.2
+Cambridge Highlands,Cambridge,1.4,418,106,524,20.2,381.8
+West End,Boston,0.4,390,104,494,21.1,1207.6
+Mission Hill,Boston,1.4,267,218,485,44.9,341.6
+Beacon Hill,Boston,0.8,356,108,464,23.3,572.8
+Chinatown,Boston,0.3,345,90,435,20.7,1408.3
+Longwood Medical Area,Boston,0.8,259,106,365,29.0,478.2
+North End,Boston,0.5,229,82,311,26.4,605.5
+Baldwin,Cambridge,0.8,242,49,291,16.8,381.8
+Strawberry Hill,Cambridge,0.8,102,15,117,12.8,154.4
+Bay Village,Boston,0.1,58,24,82,,763.5
+Leather District,Boston,0.1,22,33,55,,868.9
+Harbor Islands,Boston,3.3,1,2,3,,0.9

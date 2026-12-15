@@ -1,0 +1,117 @@
+name: Boston-core monthly crash data update
+
+# Version of the boston-core workflow for the mass-crash-map repo, where the boston-core folder lives at
+# data/boston_core/. Copy this file to .github/workflows/boston_core_monthly.yml (see SETUP.md next to it).
+#
+# Runs the boston-core pipeline (data/boston_core/run_pipeline.py) on the 1st of every month with fresh data
+# from MassDOT, Somerville PD, Cambridge PD and Boston Vision Zero, then opens a pull request into main with
+# the updated data files, the charts, and data/boston-core.csv (the file the map loads for the "boston-core"
+# region). Nothing is merged automatically: review the row counts in the PR first.
+#
+# Scheduled runs only start once this file is on the default branch (main). It can also be run by hand
+# from the Actions tab ("Run workflow").
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"        # 06:00 UTC on the 1st of each month (1-2 AM in Boston)
+  workflow_dispatch:
+    inputs:
+      download:
+        description: "Download fresh data from the portals (untick to rerun on the saved raw files)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: boston-core-monthly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: data/boston_core
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: data/boston_core/requirements.txt
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Run the pipeline
+        env:
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}   # optional: avoids Cambridge portal rate limits
+        run: >
+          python run_pipeline.py
+          ${{ (github.event_name == 'schedule' || inputs.download) && '--download' || '' }}
+          --log-dir pipeline_runs
+          --summary pipeline_runs/summary.md
+
+      - name: Save executed notebooks and the other data files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boston-core-run-${{ github.run_id }}
+          retention-days: 90
+          if-no-files-found: ignore
+          path: |
+            data/boston_core/pipeline_runs/
+            data/boston_core/*/data/clean/*_crashes_clean.csv
+            data/boston_core/*/data/clean/*_crashes_not_geocoded.csv
+            data/boston_core/*/data/clean/*_coordinate_disagreements.csv
+            data/boston_core/*/data/clean/*_street_name_fixes.csv
+            data/boston_core/confidence_score/data/*_massdot_unmatchable.csv
+            data/boston_core/Boston core data visualization/interactive_map.html
+
+      - name: Month label
+        id: month
+        run: echo "label=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Open a pull request into main with the main files
+        uses: peter-evans/create-pull-request@v7
+        with:
+          base: main
+          branch: data-update/boston-core-${{ steps.month.outputs.label }}
+          delete-branch: true
+          commit-message: "Monthly boston-core crash data update ${{ steps.month.outputs.label }}"
+          title: "Monthly boston-core crash data update ${{ steps.month.outputs.label }}"
+          body-path: data/boston_core/pipeline_runs/summary.md
+          # The main files (keep in sync with MAIN_FILES in data/boston_core/run_pipeline.py), the charts,
+          # and the map's copy of the final dataset
+          add-paths: |
+            data/boston-core.csv
+            data/boston_core/massdot/data/raw/massdot_crashes_raw.csv
+            data/boston_core/somerville/data/raw/somerville_crashes_raw.csv
+            data/boston_core/cambridge quarterly/data/raw/cambridge_crashes_2021_onward.csv
+            data/boston_core/bvz/data/raw/bvz_crashes_raw.csv
+            data/boston_core/bvz/data/raw/bvz_fatalities_raw.csv
+            data/boston_core/massdot/data/clean/massdot_crashes_geocoded.csv
+            data/boston_core/somerville/data/clean/somerville_crashes_geocoded.csv
+            data/boston_core/cambridge quarterly/data/clean/cambridge_crashes_geocoded.csv
+            data/boston_core/bvz/data/clean/bvz_crashes_geocoded.csv
+            data/boston_core/bvz/data/clean/bvz_fatalities.csv
+            data/boston_core/confidence_score/data/somerville_massdot_geocoded_matches.csv
+            data/boston_core/confidence_score/data/cambridge_massdot_geocoded_matches.csv
+            data/boston_core/confidence_score/data/bvz_massdot_geocoded_matches.csv
+            data/boston_core/confidence_score/data/somerville_massdot_merged.csv
+            data/boston_core/confidence_score/data/cambridge_massdot_merged.csv
+            data/boston_core/confidence_score/data/bvz_massdot_merged.csv
+            data/boston_core/confidence_score/data/boston_core.csv
+            data/boston_core/Boston core data visualization/*.png
+            data/boston_core/Boston core data visualization/big_picture_numbers.csv
+            data/boston_core/Boston core data visualization/neighborhood_summary.csv

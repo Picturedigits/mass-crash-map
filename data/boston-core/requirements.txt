@@ -1,0 +1,17 @@
+# Packages for the boston-core pipeline (run_pipeline.py and the notebooks it runs)
+#   pip install -r requirements.txt
+pandas>=2.2,<4
+numpy>=1.26,<3
+scipy>=1.11,<2
+scikit-learn>=1.4,<2
+requests>=2.31,<3
+ipython>=8.0
+ipykernel>=6.29
+nbclient>=0.10
+nbformat>=5.10
+# charts (step 5: Boston core data visualization/boston_core_visualization.ipynb)
+matplotlib>=3.8,<4
+geopandas>=0.14,<2
+folium>=0.15,<1
+contextily>=1.5,<2
+mapclassify>=2.6,<3

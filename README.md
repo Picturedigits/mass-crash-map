@@ -8,7 +8,7 @@ Interactive map of crashes involving vulnerable roadway users (pedestrians, cycl
 
 ## Credits
 - Map design by [Jack Dougherty](https://jackdougherty.org) and [Ilya Ilyankou](https://ilyankou.com) at [Picturedigits Ltd](https://www.picturedigits.com) in collaboration with [BCU Labs](https://labs.bostoncyclistsunion.org) of the [Boston Cyclists Union](https://bostoncyclistsunion.org)
-- Boston core (MassDOT + Boston Vision Zero + Cambridge & Somerville Police) data cleaning and merging, plus additional data visualizations, by [Boston University Spark!](https://www.bu.edu/spark/) Fall 2026 team: Justin Lim, Sophie Shan, Jihyeon Yun, John Bestavros, Ethan Borick, Ting-Hung (Jimmy) Lee, Trent Rice. Their original work appears in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data/boston-core` folder of this repo. See more detail in the Boston-Core section below.
+- Boston core (MassDOT + Boston Vision Zero + Cambridge & Somerville Police) data cleaning and merging, plus additional data visualizations, by [Boston University Spark!](https://www.bu.edu/spark/) Fall 2026 team: Justin Lim, Sophie Shan, Jihyeon Yun, John Bestavros, Ethan Borick, Ting-Hung (Jimmy) Lee, Trent Rice. Their original work appears in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data/boston-core` folder of this repo. See more detail in the Boston-Core section below and also in the `data/boston-core/README.md`
 - MassDOT data cleaning and merging by [Boston University Spark!](https://www.bu.edu/spark/) Spring 2026 team: Abby Gualda, Alan Shao, Ethan Freshman, Konstantinos Ilias, Michelle Voong, Nicole Liu, Suhani Kapoor, and Thomas Shin. See their original work in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data` folder of this repo.
 
 ## Map
@@ -126,9 +126,7 @@ Other vulnerable users who generally travel at HIGHER speeds OR do not fit eithe
 We do not intend these columns to be mutually exclusive. For example, if a MassDOT crash recorded both a pedestrian and a cyclist as vulnerable users, both columns would have a value of 1. However, crash records from some local government sources (such as Boston Vision Zero) are mutually exclusive and report only "ped" or "bike" (or "mv" for motor vehicle).
 
 ## TODO EXPAND - Boston Core Data: Merge and Clean with BU Spark!
-to come...
-
-
+currently see details in `data/boston-core/README.md` - to be revised and integrated into this outer-level README
 
 
 #### TODO UPDATE Known Data Limitations

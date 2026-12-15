@@ -443,7 +443,7 @@ $('#filters input[type="checkbox"]').prop('checked', 'checked');
 $('#propertyDamageOnly').prop('checked', false);
 $('#viewHeatmap').prop('checked', true);
 $('#intensity').val(5);
-$('#regionFilter').val('boston-metro');
+$('#regionFilter').val('boston-core');
 
 if (_initPermalink) {
     if (_initPermalink.opacity) $('#intensity').val(_initPermalink.opacity);
@@ -472,7 +472,7 @@ if (_initPermalink) {
     pendingPermalink = _initPermalink;
 }
 
-var regionToLoad = (_initPermalink && _initPermalink.region) ? _initPermalink.region : 'boston-metro';
+var regionToLoad = (_initPermalink && _initPermalink.region) ? _initPermalink.region : 'boston-core';
 updateViewModeAvailability();
 loadRegion(regionToLoad);
 

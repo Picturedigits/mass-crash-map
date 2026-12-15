@@ -8,7 +8,7 @@ Interactive map of crashes involving vulnerable roadway users (pedestrians, cycl
 
 ## Credits
 - Map design by [Jack Dougherty](https://jackdougherty.org) and [Ilya Ilyankou](https://ilyankou.com) at [Picturedigits Ltd](https://www.picturedigits.com) in collaboration with [BCU Labs](https://labs.bostoncyclistsunion.org) of the [Boston Cyclists Union](https://bostoncyclistsunion.org)
-- Boston core (MassDOT + Boston Vision Zero + Cambridge & Somerville Police) data cleaning and merging, plus additional data visualizations, by [Boston University Spark!](https://www.bu.edu/spark/) Fall 2026 team: Justin Lim, Sophie Shan, Jihyeon Yun, John Bestavros, Ethan Borick, Ting-Hung (Jimmy) Lee, Trent Rice. Their original work appears in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data` folder of this repo.
+- Boston core (MassDOT + Boston Vision Zero + Cambridge & Somerville Police) data cleaning and merging, plus additional data visualizations, by [Boston University Spark!](https://www.bu.edu/spark/) Fall 2026 team: Justin Lim, Sophie Shan, Jihyeon Yun, John Bestavros, Ethan Borick, Ting-Hung (Jimmy) Lee, Trent Rice. Their original work appears in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data/boston-core` folder of this repo. See more detail in the Boston-Core section below.
 - MassDOT data cleaning and merging by [Boston University Spark!](https://www.bu.edu/spark/) Spring 2026 team: Abby Gualda, Alan Shao, Ethan Freshman, Konstantinos Ilias, Michelle Voong, Nicole Liu, Suhani Kapoor, and Thomas Shin. See their original work in this [BU Spark! BCU Biking private repo](https://github.com/BU-Spark/ds-bcu-biking), which Jack Dougherty modified and included in the `data` folder of this repo.
 
 ## Map
@@ -34,7 +34,6 @@ We downloaded, cleaned, and merged data from public sources to make it easier to
 | Source | Coverage | API / Endpoint |
 |---|---|---|
 | [Mass GeoDOT Open Data Portal](https://geodot-massdot.hub.arcgis.com/pages/open-data-portal) | Statewide | [ArcGIS FeatureServer REST API](https://gis.crashdata.dot.mass.gov/arcgis/rest/services/MassDOT) |
-| Sources coming soon |  |  |
 | [City of Boston Vision Zero (2 datasets: crashes with reported injuries, and crashes with fatalities)](https://data.boston.gov/organization/vision-zero-boston-program) | Boston | Boston Open Data (CKAN datastore) |
 | [Cambridge Police Department Crash Data - Updated (quarterly, more detail)](https://data.cambridgema.gov/Public-Safety/Police-Department-Crash-Data-Updated/gb5w-yva3) | Cambridge | Cambridge Open Data (Socrata) |
 | [CPD Crash Log (daily, less detail) ](https://data.cambridgema.gov/Public-Safety/CPD-Crash-Log/h6fp-bp8s/about_data) | Cambridge | Cambridge Open Data (Socrata) |
@@ -43,6 +42,14 @@ We downloaded, cleaned, and merged data from public sources to make it easier to
 DISCLAIMER from [MassDOT Impact crash data site](https://apps.crashdata.dot.mass.gov/cdp/home): "MassDOT makes no representation as to the accuracy, adequacy, reliability, availability or completeness of the crash records or the data collected from them and is not responsible for any errors or omissions in such records or data. Under no circumstance will MassDOT have any liability for any loss or damage incurred by any party as a result of the use of the crash records or the data collected from them...In addition, any crash records or data provided for the years after 2022 are subject to change at any time and are not to be considered up-to-date or complete. As such, open years’ of crash data are for informational purposes only and should not be used for analysis..."
 
 <!-- TODO: ADD DISCLAIMERS for City of Boston Vision Zero... and other public sources -->
+
+#### Defining boston-core region
+We defined a special `boston-core` region -- Boston, Cambridge, Somerville -- to better understand how many crashes really happen when we merge and de-duplicate different governmental data sources:
+- MassDOT crash reports (drawn from State Police, local police, MBTA and campus police records)
+- Boston Vision Zero crash reports (drawn from Boston Emergency Medical Services records)
+- Cambridge Police Department quarterly crash reports
+- Somerville Police Department daily crash reports
+This `boston-core` region of merged and de-duplicated crash reports contains more than MassDOT police crash reports alone. See more detail in the Boston-Core section below.
 
 #### Defining Massachusetts regions
 Since various state agencies define regions in various ways, we carved  the state into five areas by re-grouping the 13 Regional Planning Areas acronyms (which appear in the MassDOT crash data) into 5 more commonly-used geographic terms:
@@ -58,7 +65,7 @@ boston-metro = ['MAPC']
 #### Data structure
 We merged all data into one CSV with the following structure, where each row is an individual crash, and columns show attributes of each crash:
 
-- source: of crash data (MassDOT, BostonVZInjury, BostonVZFatality)
+- source: of crash data (MassDOT, BostonVZ, )
 - id: unique identifier of each crash (originals from MassDOT; created our own from index number for Boston Vision Zero)
 - muni: the municipality where crash was reported (e.g. Boston, Cambridge, Somerville)
 - year: in YYYY format (for easier data quality checks)
@@ -118,12 +125,16 @@ Other vulnerable users who generally travel at HIGHER speeds OR do not fit eithe
 
 We do not intend these columns to be mutually exclusive. For example, if a MassDOT crash recorded both a pedestrian and a cyclist as vulnerable users, both columns would have a value of 1. However, crash records from some local government sources (such as Boston Vision Zero) are mutually exclusive and report only "ped" or "bike" (or "mv" for motor vehicle).
 
+## TODO EXPAND - Boston Core Data: Merge and Clean with BU Spark!
+to come...
+
+
+
+
 #### TODO UPDATE Known Data Limitations
 - **Unreliable timestamps:** Time data across sources varies in reliability. During testing, it may be *possible* that City of Boston Vision Zero data has a 4- or 5-hour time zone shift from Eastern Time to Greenwich Mean Time (UTC). This is why spatial proximity is weighted more heavily than time proximity in the confidence score.
 - **Duplicate detection runtime:** The nested-loop duplicate finder is O(n²) in the worst case. It is optimized by sorting on datetime and breaking early, but may be slow on very large datasets.
-- **Cambridge PD geocoding:** ~16,911 Cambridge crash records have street addresses with latitude/longitude at the end of the address field, OR no latitude/longitude but sometimes intersecting streets. We need more testing to clean and extract lat/long, or geocoding intersecting streets using a resource such as Google Cloud API key (estimated cost ~$200). Commented-out code using `googlemaps` is included at the bottom of the notebook for future use.
 
-## TODO REVISE SECTION -- Boston Core Data: Merge and Clean with BU Spark!
 
 
 #### Jupyter Notebook Dependencies

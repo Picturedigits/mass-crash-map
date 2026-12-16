@@ -1,5 +1,8 @@
 # Boston Core: De-duplicated Crash Dataset
 
+START WITH THE ROOT-LEVEL README.md in this repo for a broad and updated overview. This interior README was created by BU Spark! students in Fall 2026 and is not as current as the root-level README.
+
+
 Combines MassDOT crash records with each city's local crash source (Boston Vision Zero, Cambridge Police, Somerville Police) into one table per city, **without double counting crashes that appear in both sources**, then stacks the three city tables into one final dataset, `boston_core.csv`. Covers crashes from 2021-01-01 onward.
 
 **Quick start:** `pip install -r requirements.txt` then `python run_pipeline.py` runs the whole pipeline, rebuilds `boston_core.csv` and refreshes the main charts (section 5). It also updates automatically on the 1st of every month through GitHub Actions.
@@ -11,7 +14,7 @@ Answers to the questions in the Fall 2026 Project Description (BCU Labs). All co
 **Priority questions**
 
 * **P1. How do we remove likely duplicates between MassDOT and Boston Vision Zero (BVZ)?**
-  
+
 Each plausible pair (within 12 hours and 1,000 m, or sharing the same street or corner) gets a match score from time gap, distance and street-name agreement. The model learns what a coincidence looks like by shifting MassDOT by 1 to 8 whole weeks. Pairs with `p_match >= 0.85` are kept one-to-one, and the MassDOT record is kept (section 6). 6,911 of 20,279 BVZ crashes match MassDOT. The client's 100 m / 6 h rule would have missed 15.5% of the pairs we accept.
 * **P2. How do we test on a sample first?**
 
@@ -53,7 +56,7 @@ Boston has 129 fatal and 9,138 injury crashes, Cambridge 13 and 2,207, Somervill
 | Boston | Boston Vision Zero (BVZ) | `confidence_score/data/bvz_massdot_merged.csv` |
 | Cambridge | Cambridge Police crash log | `confidence_score/data/cambridge_massdot_merged.csv` |
 | Somerville | Somerville Police crash log | `confidence_score/data/somerville_massdot_merged.csv` |
-| **All three** | The three city files above, stacked | **`confidence_score/data/boston_core.csv`** (final dataset) | 
+| **All three** | The three city files above, stacked | **`confidence_score/data/boston_core.csv`** (final dataset) |
 
 Each city file = every MassDOT crash for that city + the local crashes MassDOT does **not** already have. Crashes found in both sources are kept once, as the MassDOT record, with missing information filled in from the local record. `boston-core.ipynb` stacks the three city files into `boston_core.csv`.
 
@@ -135,7 +138,7 @@ confidence_score/boston-core.ipynb                       (final dataset: boston_
 | `<city>_massdot_geocoded_confidence` | both geocoded files | `data/<city>_massdot_geocoded_matches.csv`, `data/<city>_massdot_unmatchable.csv` |
 | `<city>_massdot_merged` | both sources + the matches file | `data/<city>_massdot_merged.csv` |
 | `Boston-core` | the three `data/<city>_massdot_merged.csv` files | `data/boston_core.csv` (plus `mass-crash-map/data/boston-core.csv` when inside that repo, section 1) |
-| `boston_core_visualization` (optional, charts) | `data/boston_core.csv` | PNGs, CSVs and `interactive_map.html` in `Boston core data visualization/` | 
+| `boston_core_visualization` (optional, charts) | `data/boston_core.csv` | PNGs, CSVs and `interactive_map.html` in `Boston core data visualization/` |
 
 **Re-run the whole chain after any data refresh.** The matches file stores crash ids, and ids only mean something for the exact files it was built from:
 
@@ -192,26 +195,8 @@ python run_pipeline.py --from 2       # skip cleaning/geocoding: rerun matching,
 * **Summary:** rows per source in `boston_core.csv`, per city, the MassDOT crashes with no coordinates in `boston_core.csv` and the ones left out of matching (no usable point and no street names; section 8), before/after row counts for every main file, and whether the charts were updated, printed and saved as `summary.md`.
 * With the saved MassGIS, OpenStreetMap and geocoder caches, a full run takes a few minutes.
 
-### Monthly automatic update (GitHub Actions)
 
-`.github/workflows/boston_core_monthly.yml` runs `run_pipeline.py --download` at **06:00 UTC on the 1st of every month**, starting from `dev`, and opens a pull request into `dev` titled *Monthly boston-core crash data update YYYY-MM*. The PR description is the run's summary. **Review the counts before merging**; nothing is merged automatically.
-
-| | Files |
-|---|---|
-| **Committed by the PR (main files)** | the four raw files plus `bvz_fatalities_raw.csv`, the four `*_crashes_geocoded.csv` files plus `bvz_fatalities.csv`, the three `*_massdot_geocoded_matches.csv` files, the three `*_massdot_merged.csv` files, and `boston_core.csv`; plus the charts: the PNGs, `big_picture_numbers.csv` and `neighborhood_summary.csv` in `Boston core data visualization/` |
-| **Attached to the run as a download (kept 90 days), not committed** | the executed notebooks and `summary.md`, `*_crashes_clean.csv`, `*_crashes_not_geocoded.csv`, `*_coordinate_disagreements.csv`, `*_street_name_fixes.csv`, `*_massdot_unmatchable.csv`, and `interactive_map.html` (about 13 MB, so it isn't committed every month) |
-
-The copies of the non-committed files in the repo are from the last time someone committed them by hand. The list of main files is in two places that must match: `MAIN_FILES` in `run_pipeline.py` and `add-paths` in the workflow (`add-paths` also lists the chart files, which `MAIN_FILES` doesn't, because they have no row counts to check).
-
-* **If something fails,** no PR is opened, the run shows as failed in the Actions tab, and GitHub emails the person who last changed the schedule. The run's download still has the executed notebooks to see what went wrong.
-* **Moving it to another repo:** `mass_crash_map_setup/SETUP.md` explains how to set this up in the mass-crash-map repo, with a ready-made version of the workflow.
-* **Run it by hand** from the Actions tab: *Boston-core monthly crash data update → Run workflow*. Untick "Download fresh data" to rerun on the saved raw files.
-* **Setup (once):**
-  * Scheduled runs only start after the workflow file is on `main`; manual runs work before that.
-  * *Settings → Actions → General → Workflow permissions*: *Read and write permissions*, with *Allow GitHub Actions to create and approve pull requests* ticked (may need a repo admin).
-  * Optional: a `SOCRATA_APP_TOKEN` repository secret (free from data.cambridgema.gov) to avoid Cambridge portal rate limits.
-
-## 6. How duplicates are found
+## How duplicates are found
 
 Each confidence notebook scores every plausible pair (one local crash, one MassDOT crash):
 
@@ -237,7 +222,7 @@ The three city files and `boston_core.csv` all use this schema, so `boston_core.
 | `id` | MassDOT `CRASH_NUMB`; BVZ `_id` (9,000,000 + the fatality's id for BVZ fatalities with no crash record); Somerville crash number; Cambridge row id |
 | `date` | `01/31/2025` |
 | `time` | `2:22 AM` |
-| `severity` | `1` any fatal injury, `2` any injury, blank = property damage only or unknown (BVZ rows: `1` if in the BVZ fatality records, otherwise blank) |
+| `severity` | `1` any fatal injury, `2` any injury, blank = property damage only or unknown (BVZ rows: `1` if in the BVZ fatality records, otherwise blank **CORRECTED** to BVZ any EMS response = possible injury = `2`) |
 | `police` | `Local`, `State`, `MBTA`, `Campus`, or blank |
 | `cyclist`, `pedestrian`, `other`, `interstate` | `1` or blank |
 | `lat`, `lng` | crash point; blank if no usable point |

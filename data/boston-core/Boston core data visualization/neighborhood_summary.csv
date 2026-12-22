@@ -1,41 +1,41 @@
 district,city,area_km2,MassDOT,Local sources,total,local_share,per_km2
-Dorchester,Boston,16.2,7070,2341,9411,24.9,580.2
-Roxbury,Boston,7.4,1933,2083,4016,51.9,541.6
-Somerville,Somerville,10.9,3461,169,3630,4.7,331.9
-Mattapan,Boston,9.2,2221,1329,3550,37.4,386.0
-Downtown,Boston,2.0,2375,800,3175,25.2,1611.4
-East Boston,Boston,12.2,2132,664,2796,23.7,229.4
-Jamaica Plain,Boston,10.2,1678,701,2379,29.5,233.5
-South Boston,Boston,5.8,1534,648,2182,29.7,374.5
-Allston,Boston,4.0,1422,469,1891,24.8,468.0
-Brighton,Boston,7.4,1271,467,1738,26.9,233.4
-Fenway,Boston,2.3,1124,360,1484,24.3,654.1
-Charlestown,Boston,3.5,1035,423,1458,29.0,413.4
-South End,Boston,1.9,908,490,1398,35.1,732.6
-Hyde Park,Boston,11.8,778,592,1370,43.2,115.6
-North Cambridge,Cambridge,2.3,1124,204,1328,15.4,580.5
-West Cambridge,Cambridge,3.2,1136,164,1300,12.6,408.0
-Back Bay,Boston,1.6,861,411,1272,32.3,787.1
-Roslindale,Boston,6.5,590,598,1188,50.3,182.8
-East Cambridge,Cambridge,1.8,926,188,1114,16.9,605.7
-Mid-Cambridge,Cambridge,1.2,862,191,1053,18.1,873.2
-West Roxbury,Boston,14.2,710,308,1018,30.3,71.5
-Cambridgeport,Cambridge,1.5,799,159,958,16.6,652.2
-Riverside,Cambridge,0.9,768,131,899,14.6,1010.6
-The Port,Cambridge,0.8,693,205,898,22.8,1158.1
-South Boston Waterfront,Boston,2.5,500,243,743,32.7,295.3
-Neighborhood Nine,Cambridge,1.7,608,113,721,15.7,436.8
-Wellington-Harrington,Cambridge,0.6,543,149,692,21.5,1126.9
-Area 2/MIT,Cambridge,1.6,508,69,577,12.0,350.1
-Cambridge Highlands,Cambridge,1.4,420,106,526,20.2,383.3
-West End,Boston,0.4,390,105,495,21.2,1210.0
-Mission Hill,Boston,1.4,267,226,493,45.8,347.2
-Beacon Hill,Boston,0.8,359,111,470,23.6,580.3
-Chinatown,Boston,0.3,346,94,440,21.4,1424.5
-Longwood Medical Area,Boston,0.8,259,111,370,30.0,484.7
-North End,Boston,0.5,230,88,318,27.7,619.2
-Baldwin,Cambridge,0.8,242,50,292,17.1,383.1
-Strawberry Hill,Cambridge,0.8,102,16,118,13.6,155.7
-Bay Village,Boston,0.1,58,25,83,,772.8
+Dorchester,Boston,16.2,7101,2336,9437,24.8,581.8
+Roxbury,Boston,7.4,1944,2085,4029,51.7,543.3
+Somerville,Somerville,10.9,3493,148,3641,4.1,332.9
+Mattapan,Boston,9.2,2229,1327,3556,37.3,386.6
+Downtown,Boston,2.0,2381,797,3178,25.1,1612.9
+East Boston,Boston,12.2,2144,666,2810,23.7,230.5
+Jamaica Plain,Boston,10.2,1690,701,2391,29.3,234.7
+South Boston,Boston,5.8,1547,639,2186,29.2,375.1
+Allston,Boston,4.0,1435,472,1907,24.8,471.9
+Brighton,Boston,7.4,1281,467,1748,26.7,234.7
+Fenway,Boston,2.3,1130,359,1489,24.1,656.3
+Charlestown,Boston,3.5,1038,422,1460,28.9,414.0
+South End,Boston,1.9,910,489,1399,35.0,733.1
+Hyde Park,Boston,11.8,782,589,1371,43.0,115.7
+North Cambridge,Cambridge,2.3,1138,200,1338,14.9,584.8
+West Cambridge,Cambridge,3.2,1144,161,1305,12.3,409.6
+Back Bay,Boston,1.6,867,410,1277,32.1,790.2
+Roslindale,Boston,6.5,593,596,1189,50.1,183.0
+East Cambridge,Cambridge,1.8,933,187,1120,16.7,609.0
+Mid-Cambridge,Cambridge,1.2,871,190,1061,17.9,879.8
+West Roxbury,Boston,14.2,714,308,1022,30.1,71.8
+Cambridgeport,Cambridge,1.5,804,159,963,16.5,655.7
+Riverside,Cambridge,0.9,773,131,904,14.5,1016.2
+The Port,Cambridge,0.8,697,204,901,22.6,1162.0
+South Boston Waterfront,Boston,2.5,500,245,745,32.9,296.1
+Neighborhood Nine,Cambridge,1.7,618,112,730,15.3,442.2
+Wellington-Harrington,Cambridge,0.6,544,149,693,21.5,1128.5
+Area 2/MIT,Cambridge,1.6,515,68,583,11.7,353.7
+Cambridge Highlands,Cambridge,1.4,422,106,528,20.1,384.8
+West End,Boston,0.4,392,104,496,21.0,1212.5
+Mission Hill,Boston,1.4,269,225,494,45.5,347.9
+Beacon Hill,Boston,0.8,362,110,472,23.3,582.7
+Chinatown,Boston,0.3,347,94,441,21.3,1427.8
+Longwood Medical Area,Boston,0.8,261,110,371,29.6,486.1
+North End,Boston,0.5,231,88,319,27.6,621.1
+Baldwin,Cambridge,0.8,245,49,294,16.7,385.8
+Strawberry Hill,Cambridge,0.8,103,15,118,12.7,155.7
+Bay Village,Boston,0.1,59,24,83,,772.8
 Leather District,Boston,0.1,22,33,55,,868.9
 Harbor Islands,Boston,3.3,1,2,3,,0.9
